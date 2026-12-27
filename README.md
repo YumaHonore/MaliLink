@@ -3,18 +3,8 @@
 **AUTO-LUBUMBASHI** | Lubumbashi, RDC
 
 ## Démarrage Rapide
-1. Décompresser le ZIP
-2. Double-cliquer sur `index.html`
-3. Login: admin@malilink.cd / admin123
 
 ## Comptes de démonstration
-| Email | Mot de passe | Rôle |
-|-------|-------------|------|
-| admin@malilink.cd | admin123 | Administrateur |
-| directeur@malilink.cd | dir123 | Directeur |
-| gestionnaire@malilink.cd | gest123 | Gestionnaire |
-| agent@malilink.cd | agent123 | Agent Commercial |
-| comptable@malilink.cd | compta123 | Comptable |
 
 ## Technologies Utilisées
 - HTML5, CSS3, JavaScript Vanilla
