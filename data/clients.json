@@ -1,0 +1,9 @@
+{
+  "types": ["Acheteur", "Locataire", "Investisseur", "Vendeur"],
+  "statuts": ["Actif", "Inactif", "Suspendu"],
+  "pieces_identite": ["CIN", "Passeport", "Permis de conduire", "Carte d'électeur"],
+  "professions": [
+    "Médecin", "Avocat", "Ingénieur", "Enseignant", "Commerçant",
+    "Directeur", "Fonctionnaire", "Entrepreneur", "Comptable", "Autre"
+  ]
+}

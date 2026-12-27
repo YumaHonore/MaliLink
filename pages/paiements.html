@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALILINK - Paiements</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div id="page-loader" class="page-loader"><div class="loader"></div></div>
+<div class="sidebar-overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><div class="logo-img">ML</div><div class="logo-text"><h2>MALILINK</h2><span>AUTO-LUBUMBASHI</span></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section"><div class="nav-section-title">Principal</div><a href="../dashboard.html" class="nav-item"><i class="fas fa-th-large"></i><span>Tableau de Bord</span></a></div>
+    <div class="nav-section"><div class="nav-section-title">Gestion</div>
+      <a href="clients.html" class="nav-item"><i class="fas fa-users"></i><span>Clients</span></a>
+      <a href="contrats.html" class="nav-item"><i class="fas fa-file-contract"></i><span>Contrats</span></a>
+      <a href="paiements.html" class="nav-item active"><i class="fas fa-money-bill-wave"></i><span>Paiements</span></a>
+      <a href="visites.html" class="nav-item"><i class="fas fa-calendar-check"></i><span>Visites</span></a>
+      <a href="agents.html" class="nav-item"><i class="fas fa-user-tie"></i><span>Agents</span></a>
+    </div>
+    <div class="nav-section"><div class="nav-section-title">Autres</div>
+      <a href="biens.html" class="nav-item"><i class="fas fa-building"></i><span>Biens</span></a>
+      <a href="rapports.html" class="nav-item"><i class="fas fa-file-alt"></i><span>Rapports</span></a>
+      <a href="parametres.html" class="nav-item"><i class="fas fa-cog"></i><span>Paramètres</span></a>
+      <a href="#" class="nav-item" data-action="logout"><i class="fas fa-sign-out-alt"></i><span>Déconnexion</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-footer"><div class="user-info"><div class="user-avatar">AM</div><div class="user-details"><strong class="user-name">Admin</strong><small class="user-role">Administrateur</small></div></div></div>
+</aside>
+
+<div class="main-wrapper" id="main-wrapper">
+  <header class="topbar">
+    <button class="topbar-toggle" onclick="Sidebar.toggle()"><i class="fas fa-bars" style="font-size:18px"></i></button>
+    <div class="breadcrumb hide-mobile"><i class="fas fa-money-bill-wave" style="color:var(--primary-light)"></i><i class="fas fa-chevron-right"></i><span class="current">Paiements</span></div>
+    <div class="topbar-search"><i class="fas fa-search"></i><input type="text" placeholder="Rechercher..."></div>
+    <div class="topbar-actions">
+      <button class="topbar-btn" id="notif-btn"><i class="fas fa-bell"></i><span class="badge notif-badge" style="display:none">0</span></button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Stats rapides -->
+    <div class="stats-grid stagger-children" style="margin-bottom:24px">
+      <div class="stat-card green">
+        <div class="stat-card-header"><div class="stat-icon"><i class="fas fa-check-circle"></i></div></div>
+        <div class="stat-value" id="stat-total-paye">0</div>
+        <div class="stat-label">Total Payé ($)</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-card-header"><div class="stat-icon"><i class="fas fa-clock"></i></div></div>
+        <div class="stat-value" id="stat-en-attente">0</div>
+        <div class="stat-label">En Attente ($)</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-card-header"><div class="stat-icon"><i class="fas fa-receipt"></i></div></div>
+        <div class="stat-value" id="stat-nb-paiements">0</div>
+        <div class="stat-label">Paiements Total</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-card-header"><div class="stat-icon"><i class="fas fa-calendar"></i></div></div>
+        <div class="stat-value" id="stat-paiements-mois">0</div>
+        <div class="stat-label">Ce Mois ($)</div>
+      </div>
+    </div>
+
+    <div class="page-header">
+      <div class="page-title">
+        <h1><i class="fas fa-money-bill-wave" style="color:var(--primary-light);margin-right:10px"></i> Paiements</h1>
+        <p>Encaissements et versements — <strong id="paiements-count">0</strong> transaction(s)</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-outline" onclick="Paiements.exportCSV()"><i class="fas fa-file-csv"></i> CSV</button>
+        <button class="btn btn-outline" onclick="Export.exportPaiements('excel')"><i class="fas fa-file-excel"></i> Excel</button>
+        <button class="btn btn-primary" id="btn-add-paiement" onclick="Paiements.openAdd()"><i class="fas fa-plus"></i> Nouveau Paiement</button>
+      </div>
+    </div>
+
+    <div class="filters-bar">
+      <div class="search-wrapper"><i class="fas fa-search"></i><input type="text" class="search-input" id="paiement-search" placeholder="Référence, client..."></div>
+      <div class="filter-group"><label>Type</label>
+        <select class="filter-select" id="filter-type-paiement"><option value="">Tous</option><option>Loyer</option><option>Acompte</option><option>Caution</option><option>Vente</option><option>Commission</option></select>
+      </div>
+      <div class="filter-group"><label>Mode</label>
+        <select class="filter-select" id="filter-mode"><option value="">Tous</option><option>Cash</option><option>Mobile Money</option><option>Banque</option><option>Chèque</option></select>
+      </div>
+      <div class="filter-group"><label>Statut</label>
+        <select class="filter-select" id="filter-statut-paiement"><option value="">Tous</option><option>Payé</option><option>En attente</option><option>Annulé</option></select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-container table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Référence</th>
+              <th>Client</th>
+              <th>Type</th>
+              <th>Mode</th>
+              <th>Montant</th>
+              <th>Date</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="paiements-tbody"><tr><td colspan="8" style="text-align:center;padding:40px"><div class="loader"></div></td></tr></tbody>
+        </table>
+      </div>
+      <div id="paiements-pagination"></div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL PAIEMENT -->
+<div id="modal-paiement" class="modal-overlay">
+  <div class="modal animate-scale">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-money-bill-wave"></i> <span id="modal-paiement-title">Nouveau Paiement</span></div>
+      <button class="modal-close" onclick="Modal.close('modal-paiement')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="form-paiement">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Référence</label><input type="text" id="paiement-reference" class="form-control" placeholder="PAY-2026-001"></div>
+          <div class="form-group"><label class="form-label">Date <span class="required">*</span></label><input type="date" id="paiement-date" class="form-control"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Client <span class="required">*</span></label><select id="paiement-clientId" class="form-control"><option value="">-- Sélectionner --</option></select></div>
+        <div class="form-group"><label class="form-label">Contrat</label><select id="paiement-contratId" class="form-control"><option value="">-- Sélectionner --</option></select></div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Type de paiement</label>
+            <select id="paiement-type" class="form-control"><option>Loyer</option><option>Acompte</option><option>Caution</option><option>Vente</option><option>Commission</option><option>Autre</option></select>
+          </div>
+          <div class="form-group"><label class="form-label">Mode de paiement</label>
+            <select id="paiement-mode" class="form-control"><option>Cash</option><option>Mobile Money</option><option>Banque</option><option>Chèque</option><option>Virement</option></select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Montant ($) <span class="required">*</span></label><input type="number" id="paiement-montant" class="form-control" min="0"></div>
+          <div class="form-group"><label class="form-label">Statut</label>
+            <select id="paiement-statut" class="form-control"><option>Payé</option><option>En attente</option><option>Annulé</option></select>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Notes</label><textarea id="paiement-notes" class="form-control" rows="2" placeholder="Observations..."></textarea></div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="Modal.close('modal-paiement')"><i class="fas fa-times"></i> Annuler</button>
+      <button class="btn btn-primary" onclick="Paiements.savePaiement()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div id="notif-panel" class="notification-panel">
+  <div class="notif-header"><h3>Notifications</h3><button class="btn btn-sm btn-outline" id="mark-all-read">Tout lire</button></div>
+  <div id="notif-list" class="notif-list"></div>
+</div>
+<div class="toast-container"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="../js/export.js"></script>
+<script>
+// Paiements module inline
+const Paiements = {
+  currentPage: 1,
+  itemsPerPage: 10,
+  filters: { search: '', type: '', mode: '', statut: '' },
+  editingId: null,
+
+  async init() {
+    this._clients = await DB.getAll('clients');
+    this._contrats = await DB.getAll('contrats');
+    await this.loadPaiements();
+    this.initEvents();
+    await this.loadStats();
+    this.populateSelects();
+  },
+
+  async loadPaiements() {
+    this._allPaiements = await DB.getAll('paiements');
+    this.render();
+  },
+
+  async loadStats() {
+    const p = this._allPaiements || [];
+    const now = new Date();
+    const totalPaye = p.filter(x => x.statut === 'Payé').reduce((s, x) => s + (x.montant || 0), 0);
+    const enAttente = p.filter(x => x.statut === 'En attente').reduce((s, x) => s + (x.montant || 0), 0);
+    const moisPaye = p.filter(x => x.statut === 'Payé' && new Date(x.date).getMonth() === now.getMonth()).reduce((s, x) => s + (x.montant || 0), 0);
+    const update = (id, val) => { const el = document.getElementById(id); if (el) Utils.animateNumber(el, val); };
+    update('stat-total-paye', totalPaye);
+    update('stat-en-attente', enAttente);
+    update('stat-nb-paiements', p.length);
+    update('stat-paiements-mois', moisPaye);
+  },
+
+  getFiltered() {
+    let data = [...(this._allPaiements || [])];
+    if (this.filters.search) {
+      const q = this.filters.search.toLowerCase();
+      data = data.filter(p => (p.reference && p.reference.toLowerCase().includes(q)) || (this.getClientName(p.clientId).toLowerCase().includes(q)));
+    }
+    if (this.filters.type) data = data.filter(p => p.type === this.filters.type);
+    if (this.filters.mode) data = data.filter(p => p.mode === this.filters.mode);
+    if (this.filters.statut) data = data.filter(p => p.statut === this.filters.statut);
+    return data;
+  },
+
+  getClientName(id) { const c = (this._clients || []).find(x => x.id === id); return c ? `${c.prenom} ${c.nom}` : '—'; },
+
+  render() {
+    const filtered = this.getFiltered();
+    const total = filtered.length;
+    const start = (this.currentPage - 1) * this.itemsPerPage;
+    const page = filtered.slice(start, start + this.itemsPerPage);
+    const tbody = document.getElementById('paiements-tbody');
+    const countEl = document.getElementById('paiements-count');
+    if (countEl) countEl.textContent = total;
+
+    if (!tbody) return;
+    if (page.length === 0) { tbody.innerHTML = `<tr><td colspan="8" style="padding:40px;text-align:center"><div class="empty-state"><i class="fas fa-money-bill"></i><h3>Aucun paiement</h3></div></td></tr>`; return; }
+
+    const statusMap = { 'Payé': 'success', 'En attente': 'warning', 'Annulé': 'danger' };
+    tbody.innerHTML = page.map(p => `
+      <tr>
+        <td><span style="font-family:monospace;font-size:11px;background:var(--gray-100);padding:3px 8px;border-radius:5px">${Utils.sanitize(p.reference || '—')}</span></td>
+        <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm">${Utils.getInitials(this.getClientName(p.clientId))}</div><span style="font-size:13px">${Utils.sanitize(this.getClientName(p.clientId))}</span></div></td>
+        <td><span class="badge badge-info">${Utils.sanitize(p.type || '—')}</span></td>
+        <td>${Utils.sanitize(p.mode || '—')}</td>
+        <td style="font-weight:700;color:var(--success)">${Utils.formatCurrency(p.montant)}</td>
+        <td style="font-size:12.5px">${Utils.formatDate(p.date)}</td>
+        <td><span class="badge badge-${statusMap[p.statut] || 'secondary'}">${Utils.sanitize(p.statut || '—')}</span></td>
+        <td><div style="display:flex;gap:4px">
+          <button class="btn btn-sm btn-success btn-icon" onclick="Paiements.generateRecu(${p.id})" title="Reçu"><i class="fas fa-receipt"></i></button>
+          <button class="btn btn-sm btn-warning btn-icon" onclick="Paiements.openEdit(${p.id})" title="Modifier"><i class="fas fa-edit"></i></button>
+          <button class="btn btn-sm btn-danger btn-icon" onclick="Paiements.delete(${p.id})" title="Supprimer"><i class="fas fa-trash"></i></button>
+        </div></td>
+      </tr>
+    `).join('');
+
+    const container = document.getElementById('paiements-pagination');
+    if (container) {
+      const totalPages = Math.ceil(total / this.itemsPerPage);
+      const s = (this.currentPage - 1) * this.itemsPerPage + 1;
+      const e = Math.min(this.currentPage * this.itemsPerPage, total);
+      container.innerHTML = `
+        <div class="pagination"><div class="pagination-info">Affichage ${s}-${e} sur <strong>${total}</strong></div>
+        <div class="pagination-controls">
+          <button class="page-btn" onclick="Paiements.goPage(${this.currentPage-1})" ${this.currentPage===1?'disabled':''}><i class="fas fa-angle-left"></i></button>
+          ${Array.from({length:Math.min(totalPages,5)},(_,i)=>`<button class="page-btn ${i+1===this.currentPage?'active':''}" onclick="Paiements.goPage(${i+1})">${i+1}</button>`).join('')}
+          <button class="page-btn" onclick="Paiements.goPage(${this.currentPage+1})" ${this.currentPage===totalPages?'disabled':''}><i class="fas fa-angle-right"></i></button>
+        </div></div>
+      `;
+    }
+  },
+
+  goPage(page) {
+    const totalPages = Math.ceil(this.getFiltered().length / this.itemsPerPage);
+    this.currentPage = Math.max(1, Math.min(page, totalPages));
+    this.render();
+  },
+
+  populateSelects() {
+    const clientSel = document.getElementById('paiement-clientId');
+    const contratSel = document.getElementById('paiement-contratId');
+    if (clientSel) clientSel.innerHTML = '<option value="">-- Sélectionner --</option>' + (this._clients || []).map(c => `<option value="${c.id}">${c.nom} ${c.prenom}</option>`).join('');
+    if (contratSel) contratSel.innerHTML = '<option value="">-- Sélectionner --</option>' + (this._contrats || []).map(c => `<option value="${c.id}">${c.numero}</option>`).join('');
+  },
+
+  initEvents() {
+    const searchInput = document.getElementById('paiement-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', Utils.debounce(() => { this.filters.search = searchInput.value; this.render(); }, 300));
+    }
+    ['type-paiement','mode','statut-paiement'].forEach(f => {
+      const sel = document.getElementById(`filter-${f}`);
+      if (sel) sel.addEventListener('change', () => { this.filters[f.replace('-paiement','')] = sel.value; this.render(); });
+    });
+    document.getElementById('btn-add-paiement')?.addEventListener('click', () => this.openAdd());
+    document.getElementById('form-paiement')?.addEventListener('submit', (e) => { e.preventDefault(); this.savePaiement(); });
+  },
+
+  openAdd() {
+    this.editingId = null;
+    document.getElementById('form-paiement')?.reset();
+    const refInput = document.getElementById('paiement-reference');
+    if (refInput) refInput.value = Utils.generateRef('PAY');
+    const dateInput = document.getElementById('paiement-date');
+    if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+    this.populateSelects();
+    Modal.open('modal-paiement');
+  },
+
+  async openEdit(id) {
+    const p = await DB.get('paiements', id);
+    if (!p) return;
+    this.editingId = id;
+    const fields = ['reference','date','clientId','contratId','type','mode','montant','statut','notes'];
+    fields.forEach(f => { const el = document.getElementById(`paiement-${f}`); if (el) el.value = p[f] || ''; });
+    this.populateSelects();
+    Modal.open('modal-paiement');
+  },
+
+  async savePaiement() {
+    const fields = ['reference','date','clientId','contratId','type','mode','montant','statut','notes'];
+    const data = {};
+    fields.forEach(f => { const el = document.getElementById(`paiement-${f}`); if (el) data[f] = el.value; });
+    if (!data.clientId || !data.montant || !data.date) { Toast.warning('Validation', 'Client, montant et date obligatoires'); return; }
+    data.clientId = parseInt(data.clientId);
+    data.contratId = parseInt(data.contratId) || null;
+    data.montant = parseFloat(data.montant);
+    if (!data.reference) data.reference = Utils.generateRef('PAY');
+    try {
+      if (this.editingId) {
+        await DB.update('paiements', { ...data, id: this.editingId });
+        Toast.success('Modifié', 'Paiement mis à jour');
+      } else {
+        await DB.add('paiements', data);
+        Toast.success('Enregistré', 'Paiement enregistré');
+      }
+      Modal.close('modal-paiement');
+      await this.loadPaiements();
+      await this.loadStats();
+    } catch(e) { Toast.error('Erreur', 'Impossible de sauvegarder'); }
+  },
+
+  async delete(id) {
+    Modal.confirm('Supprimer', 'Supprimer ce paiement ?', async () => {
+      await DB.delete('paiements', id);
+      Toast.success('Supprimé', 'Paiement supprimé');
+      await this.loadPaiements();
+      await this.loadStats();
+    });
+  },
+
+  async generateRecu(id) {
+    await Export.generateRecuPaiement(id);
+  },
+
+  async exportCSV() {
+    const data = this.getFiltered();
+    const headers = ['Référence','Client','Type','Mode','Montant','Date','Statut'];
+    const rows = data.map(p => [p.reference, this.getClientName(p.clientId), p.type, p.mode, p.montant, p.date, p.statut]);
+    const csv = [headers,...rows].map(r => r.map(c => `"${c||''}"`).join(',')).join('\n');
+    Utils.downloadFile('\uFEFF'+csv, `paiements_${new Date().toISOString().split('T')[0]}.csv`, 'text/csv');
+    Toast.success('Export', 'CSV téléchargé');
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => Paiements.init());
+</script>
+</body>
+</html>

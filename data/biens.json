@@ -1,0 +1,16 @@
+{
+  "categories": [
+    "Appartement", "Maison", "Immeuble", "Parcelle", "Terrain agricole",
+    "Bureau", "Magasin", "Entrepôt", "Salle de conférence", "Salle de fête",
+    "Espace commercial", "Véhicule", "Machine industrielle", "Équipement informatique",
+    "Générateur", "Mobilier de bureau", "Équipement de construction"
+  ],
+  "types": ["Vente", "Achat", "Location"],
+  "statuts": ["Disponible", "Loué", "Vendu", "Réservé", "Indisponible"],
+  "villes": ["Lubumbashi", "Kipushi", "Likasi", "Kolwezi", "Kamina"],
+  "communes": [
+    "Lubumbashi", "Kamalondo", "Katuba", "Kenya", "Annexe",
+    "Rwashi", "Kampemba", "Ruashi", "Kenia", "Golf"
+  ],
+  "periodicites": ["Mensuel", "Trimestriel", "Semestriel", "Annuel", "Unique"]
+}

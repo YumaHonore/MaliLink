@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALILINK - Gestion des Biens</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+<div id="page-loader" class="page-loader"><div class="loader"></div></div>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-img">ML</div>
+    <div class="logo-text"><h2>MALILINK</h2><span>AUTO-LUBUMBASHI</span></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section"><div class="nav-section-title">Principal</div>
+      <a href="../dashboard.html" class="nav-item"><i class="fas fa-th-large"></i><span>Tableau de Bord</span></a>
+      <a href="statistiques.html" class="nav-item"><i class="fas fa-chart-bar"></i><span>Statistiques</span></a>
+    </div>
+    <div class="nav-section"><div class="nav-section-title">Immobilier</div>
+      <a href="biens.html" class="nav-item active"><i class="fas fa-building"></i><span>Biens Immobiliers</span></a>
+      <a href="parcelles.html" class="nav-item"><i class="fas fa-map"></i><span>Parcelles & Terrains</span></a>
+      <a href="appartements.html" class="nav-item"><i class="fas fa-city"></i><span>Appartements</span></a>
+      <a href="locations.html" class="nav-item"><i class="fas fa-key"></i><span>Locations</span></a>
+      <a href="vehicules.html" class="nav-item"><i class="fas fa-car"></i><span>Véhicules</span></a>
+    </div>
+    <div class="nav-section"><div class="nav-section-title">Gestion</div>
+      <a href="clients.html" class="nav-item"><i class="fas fa-users"></i><span>Clients</span></a>
+      <a href="contrats.html" class="nav-item"><i class="fas fa-file-contract"></i><span>Contrats</span></a>
+      <a href="paiements.html" class="nav-item"><i class="fas fa-money-bill-wave"></i><span>Paiements</span></a>
+      <a href="visites.html" class="nav-item"><i class="fas fa-calendar-check"></i><span>Visites</span></a>
+      <a href="agents.html" class="nav-item"><i class="fas fa-user-tie"></i><span>Agents</span></a>
+    </div>
+    <div class="nav-section"><div class="nav-section-title">Documents</div>
+      <a href="documents.html" class="nav-item"><i class="fas fa-folder-open"></i><span>Documents</span></a>
+      <a href="rapports.html" class="nav-item"><i class="fas fa-file-alt"></i><span>Rapports</span></a>
+    </div>
+    <div class="nav-section"><div class="nav-section-title">Système</div>
+      <a href="parametres.html" class="nav-item"><i class="fas fa-cog"></i><span>Paramètres</span></a>
+      <a href="#" class="nav-item" data-action="logout"><i class="fas fa-sign-out-alt"></i><span>Déconnexion</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-avatar">AM</div>
+      <div class="user-details"><strong class="user-name">Admin</strong><small class="user-role">Administrateur</small></div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main-wrapper" id="main-wrapper">
+
+  <header class="topbar">
+    <button class="topbar-toggle" onclick="Sidebar.toggle()"><i class="fas fa-bars" style="font-size:18px"></i></button>
+    <div class="breadcrumb hide-mobile">
+      <i class="fas fa-building" style="color:var(--primary-light)"></i>
+      <i class="fas fa-chevron-right"></i>
+      <span class="current">Biens Immobiliers</span>
+    </div>
+    <div class="topbar-search">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Rechercher...">
+    </div>
+    <div class="topbar-actions">
+      <button class="topbar-btn" id="notif-btn"><i class="fas fa-bell"></i><span class="badge notif-badge" style="display:none">0</span></button>
+      <div class="dropdown">
+        <button class="topbar-btn" onclick="this.parentElement.querySelector('.dropdown-menu').classList.toggle('show')"><i class="fas fa-user-circle" style="font-size:18px"></i></button>
+        <div class="dropdown-menu">
+          <div class="dropdown-item danger" data-action="logout"><i class="fas fa-sign-out-alt"></i> Déconnexion</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <div class="page-header">
+      <div class="page-title">
+        <h1><i class="fas fa-building" style="color:var(--primary-light);margin-right:10px"></i> Biens Immobiliers</h1>
+        <p>Gestion complète de tous vos biens — <strong id="biens-count">0</strong> bien(s) au total</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-outline" onclick="Biens.exportCSV()"><i class="fas fa-file-csv"></i> CSV</button>
+        <button class="btn btn-outline" onclick="Export.exportBiens('excel')"><i class="fas fa-file-excel"></i> Excel</button>
+        <button class="btn btn-outline" onclick="Export.exportBiens('pdf')"><i class="fas fa-file-pdf"></i> PDF</button>
+        <button class="btn btn-primary" id="btn-add-bien"><i class="fas fa-plus"></i> Ajouter un Bien</button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+      <div class="search-wrapper">
+        <i class="fas fa-search"></i>
+        <input type="text" class="search-input" id="bien-search" placeholder="Référence, titre, localisation...">
+      </div>
+      <div class="filter-group">
+        <label>Catégorie</label>
+        <select class="filter-select" id="filter-categorie">
+          <option value="">Toutes</option>
+          <option>Appartement</option>
+          <option>Maison</option>
+          <option>Immeuble</option>
+          <option>Bureau</option>
+          <option>Magasin</option>
+          <option>Entrepôt</option>
+          <option>Parcelle</option>
+          <option>Terrain agricole</option>
+          <option>Salle de conférence</option>
+          <option>Salle de fête</option>
+          <option>Véhicule</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Type</label>
+        <select class="filter-select" id="filter-type">
+          <option value="">Tous</option>
+          <option>Vente</option>
+          <option>Achat</option>
+          <option>Location</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Statut</label>
+        <select class="filter-select" id="filter-statut">
+          <option value="">Tous</option>
+          <option>Disponible</option>
+          <option>Loué</option>
+          <option>Vendu</option>
+          <option>Réservé</option>
+        </select>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:6px">
+        <button class="btn btn-sm btn-outline active" id="view-table" title="Vue Tableau"><i class="fas fa-table"></i></button>
+        <button class="btn btn-sm btn-outline" id="view-grid" title="Vue Grille"><i class="fas fa-th"></i></button>
+      </div>
+    </div>
+
+    <!-- Table View -->
+    <div class="card" id="biens-table-view">
+      <div class="table-container table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-sort="reference">Référence <i class="fas fa-sort" style="font-size:10px;opacity:0.4"></i></th>
+              <th data-sort="titre">Bien</th>
+              <th data-sort="categorie">Catégorie</th>
+              <th data-sort="type">Type</th>
+              <th data-sort="prix">Prix</th>
+              <th data-sort="surface">Surface</th>
+              <th data-sort="statut">Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="biens-tbody">
+            <tr><td colspan="8" style="text-align:center;padding:40px"><div class="loader"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="biens-pagination"></div>
+    </div>
+
+    <!-- Grid View (hidden by default) -->
+    <div id="biens-grid" class="property-grid d-none"></div>
+
+  </main>
+</div>
+
+<!-- ===== MODAL AJOUTER/MODIFIER BIEN ===== -->
+<div id="modal-bien" class="modal-overlay">
+  <div class="modal modal-lg animate-scale">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-building"></i> <span id="modal-bien-title">Ajouter un Bien</span></div>
+      <button class="modal-close" onclick="Modal.close('modal-bien')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="form-bien">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Référence <span class="required">*</span></label>
+            <input type="text" id="bien-reference" class="form-control" placeholder="BN-2026-0001">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Statut <span class="required">*</span></label>
+            <select id="bien-statut" class="form-control">
+              <option>Disponible</option>
+              <option>Loué</option>
+              <option>Vendu</option>
+              <option>Réservé</option>
+              <option>Indisponible</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Titre du bien <span class="required">*</span></label>
+          <input type="text" id="bien-titre" class="form-control" placeholder="Ex: Appartement moderne centre-ville">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Catégorie <span class="required">*</span></label>
+            <select id="bien-categorie" class="form-control">
+              <option>Appartement</option>
+              <option>Maison</option>
+              <option>Immeuble</option>
+              <option>Bureau</option>
+              <option>Magasin</option>
+              <option>Entrepôt</option>
+              <option>Parcelle</option>
+              <option>Terrain agricole</option>
+              <option>Salle de conférence</option>
+              <option>Salle de fête</option>
+              <option>Espace commercial</option>
+              <option>Véhicule</option>
+              <option>Machine industrielle</option>
+              <option>Équipement informatique</option>
+              <option>Générateur</option>
+              <option>Mobilier de bureau</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Type <span class="required">*</span></label>
+            <select id="bien-type" class="form-control">
+              <option>Vente</option>
+              <option>Achat</option>
+              <option>Location</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label class="form-label">Prix (USD) <span class="required">*</span></label>
+            <input type="number" id="bien-prix" class="form-control" placeholder="0" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Surface (m²)</label>
+            <input type="number" id="bien-surface" class="form-control" placeholder="0" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Chambres</label>
+            <input type="number" id="bien-chambres" class="form-control" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Salles de bain</label>
+            <input type="number" id="bien-sallesDeBain" class="form-control" placeholder="0" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ville</label>
+            <select id="bien-ville" class="form-control">
+              <option>Lubumbashi</option>
+              <option>Kipushi</option>
+              <option>Likasi</option>
+              <option>Kolwezi</option>
+              <option>Kamina</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Commune</label>
+            <input type="text" id="bien-commune" class="form-control" placeholder="Commune">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Localisation complète</label>
+            <input type="text" id="bien-localisation" class="form-control" placeholder="Adresse, quartier...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea id="bien-description" class="form-control" rows="3" placeholder="Description détaillée du bien..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Photos</label>
+          <div class="upload-area" id="upload-area" onclick="document.getElementById('bien-photos').click()">
+            <i class="fas fa-camera"></i>
+            <h3>Cliquer ou glisser des photos</h3>
+            <p>JPG, PNG, WEBP — Max 5MB chacune</p>
+          </div>
+          <input type="file" id="bien-photos" multiple accept="image/*" style="display:none">
+          <div id="preview-photos" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="Modal.close('modal-bien')"><i class="fas fa-times"></i> Annuler</button>
+      <button class="btn btn-primary" onclick="Biens.saveBien()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DÉTAIL -->
+<div id="modal-detail" class="modal-overlay">
+  <div class="modal modal-lg animate-scale">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-info-circle"></i> <span id="modal-detail-title">Détail</span></div>
+      <button class="modal-close" onclick="Modal.close('modal-detail')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modal-detail-content"></div>
+  </div>
+</div>
+
+<!-- Notification Panel -->
+<div id="notif-panel" class="notification-panel">
+  <div class="notif-header"><h3><i class="fas fa-bell" style="color:var(--primary-light);margin-right:8px"></i> Notifications</h3>
+    <div style="display:flex;gap:6px"><button class="btn btn-sm btn-outline" id="mark-all-read">Tout lire</button><button class="btn btn-sm btn-danger" id="clear-all-notifs"><i class="fas fa-trash"></i></button></div>
+  </div>
+  <div id="notif-list" class="notif-list"></div>
+</div>
+
+<div class="toast-container"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="../js/export.js"></script>
+<script src="../js/biens.js"></script>
+</body>
+</html>

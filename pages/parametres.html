@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALILINK - Paramètres</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div id="page-loader" class="page-loader"><div class="loader"></div></div>
+<div class="sidebar-overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><div class="logo-img">ML</div><div class="logo-text"><h2>MALILINK</h2><span>AUTO-LUBUMBASHI</span></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section"><div class="nav-section-title">Principal</div><a href="../dashboard.html" class="nav-item"><i class="fas fa-th-large"></i><span>Tableau de Bord</span></a></div>
+    <div class="nav-section"><div class="nav-section-title">Gestion</div>
+      <a href="biens.html" class="nav-item"><i class="fas fa-building"></i><span>Biens</span></a>
+      <a href="clients.html" class="nav-item"><i class="fas fa-users"></i><span>Clients</span></a>
+      <a href="contrats.html" class="nav-item"><i class="fas fa-file-contract"></i><span>Contrats</span></a>
+      <a href="paiements.html" class="nav-item"><i class="fas fa-money-bill-wave"></i><span>Paiements</span></a>
+    </div>
+    <div class="nav-section"><div class="nav-section-title">Système</div>
+      <a href="rapports.html" class="nav-item"><i class="fas fa-file-alt"></i><span>Rapports</span></a>
+      <a href="parametres.html" class="nav-item active"><i class="fas fa-cog"></i><span>Paramètres</span></a>
+      <a href="#" class="nav-item" data-action="logout"><i class="fas fa-sign-out-alt"></i><span>Déconnexion</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-footer"><div class="user-info"><div class="user-avatar">AM</div><div class="user-details"><strong class="user-name">Admin</strong><small class="user-role">Administrateur</small></div></div></div>
+</aside>
+
+<div class="main-wrapper" id="main-wrapper">
+  <header class="topbar">
+    <button class="topbar-toggle" onclick="Sidebar.toggle()"><i class="fas fa-bars" style="font-size:18px"></i></button>
+    <div class="breadcrumb hide-mobile"><i class="fas fa-cog" style="color:var(--primary-light)"></i><i class="fas fa-chevron-right"></i><span class="current">Paramètres</span></div>
+    <div class="topbar-actions"><button class="topbar-btn" id="notif-btn"><i class="fas fa-bell"></i><span class="badge notif-badge" style="display:none">0</span></button></div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div class="page-title"><h1><i class="fas fa-cog" style="color:var(--primary-light);margin-right:10px"></i> Paramètres</h1><p>Configuration de l'application</p></div>
+    </div>
+
+    <div class="tabs" style="margin-bottom:20px">
+      <button class="tab-btn active" onclick="switchTab('entreprise',this)"><i class="fas fa-building"></i> Entreprise</button>
+      <button class="tab-btn" onclick="switchTab('utilisateurs',this)"><i class="fas fa-users"></i> Utilisateurs</button>
+      <button class="tab-btn" onclick="switchTab('donnees',this)"><i class="fas fa-database"></i> Données</button>
+      <button class="tab-btn" onclick="switchTab('apparence',this)"><i class="fas fa-palette"></i> Apparence</button>
+      <button class="tab-btn" onclick="switchTab('securite',this)"><i class="fas fa-shield-alt"></i> Sécurité</button>
+    </div>
+
+    <!-- TAB Entreprise -->
+    <div class="tab-content active" id="tab-entreprise">
+      <div class="card">
+        <div class="card-header"><div class="card-title"><i class="fas fa-building"></i> Informations Entreprise</div></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Nom de l'entreprise</label><input type="text" class="form-control" id="config-nom" value="AUTO-LUBUMBASHI"></div>
+            <div class="form-group"><label class="form-label">Slogan</label><input type="text" class="form-control" id="config-slogan" value="La gestion intelligente de vos biens immobiliers et services."></div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Téléphone</label><input type="tel" class="form-control" id="config-tel" value="+243 800 000 000"></div>
+            <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-control" id="config-email" value="contact@auto-lubumbashi.cd"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Adresse</label><input type="text" class="form-control" id="config-adresse" value="Avenue Kasaï, Lubumbashi, RDC"></div>
+          <div class="form-group"><label class="form-label">Devise</label>
+            <select class="form-control" id="config-devise"><option value="USD">USD ($)</option><option value="CDF">CDF (FC)</option><option value="EUR">EUR (€)</option></select>
+          </div>
+          <div class="form-group"><label class="form-label">Logo (URL ou Base64)</label>
+            <input type="file" class="form-control" id="config-logo" accept="image/*">
+          </div>
+          <button class="btn btn-primary" onclick="saveConfig()"><i class="fas fa-save"></i> Sauvegarder</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB Utilisateurs -->
+    <div class="tab-content" id="tab-utilisateurs">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-users"></i> Utilisateurs du Système</div>
+        </div>
+        <div class="card-body">
+          <table class="data-table">
+            <thead><tr><th>Utilisateur</th><th>Email</th><th>Rôle</th><th>Dernier accès</th></tr></thead>
+            <tbody>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm">AM</div><strong>Administrateur</strong></div></td><td>admin@malilink.cd</td><td><span class="badge badge-primary">Administrateur</span></td><td>Maintenant</td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm">RN</div>Richard NGOY</div></td><td>directeur@malilink.cd</td><td><span class="badge badge-info">Directeur</span></td><td>—</td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm">EK</div>Élise KASUMBA</div></td><td>gestionnaire@malilink.cd</td><td><span class="badge badge-success">Gestionnaire</span></td><td>—</td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm">CM</div>Christian MUTEBA</div></td><td>agent@malilink.cd</td><td><span class="badge badge-warning">Agent</span></td><td>—</td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm">PB</div>Paul BANZA</div></td><td>comptable@malilink.cd</td><td><span class="badge badge-secondary">Comptable</span></td><td>—</td></tr>
+            </tbody>
+          </table>
+          <div style="background:rgba(37,99,168,0.06);border:1px solid rgba(37,99,168,0.15);border-radius:10px;padding:14px;margin-top:16px;font-size:13px;color:var(--gray-600)">
+            <i class="fas fa-info-circle" style="color:var(--primary-light);margin-right:8px"></i>
+            Les mots de passe des comptes de démonstration : <strong>admin123, dir123, gest123, agent123, compta123</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB Données -->
+    <div class="tab-content" id="tab-donnees">
+      <div class="grid-2" style="gap:20px">
+        <div class="card">
+          <div class="card-header"><div class="card-title"><i class="fas fa-download"></i> Sauvegarde des Données</div></div>
+          <div class="card-body">
+            <p style="font-size:14px;color:var(--gray-600);margin-bottom:16px">Exportez toutes vos données locales en JSON pour les conserver.</p>
+            <button class="btn btn-success" onclick="backupData()"><i class="fas fa-download"></i> Sauvegarder (JSON)</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title"><i class="fas fa-upload"></i> Restaurer les Données</div></div>
+          <div class="card-body">
+            <p style="font-size:14px;color:var(--gray-600);margin-bottom:16px">Importez une sauvegarde précédemment exportée.</p>
+            <input type="file" id="restore-file" accept=".json" style="display:none" onchange="restoreData(this)">
+            <button class="btn btn-warning" onclick="document.getElementById('restore-file').click()"><i class="fas fa-upload"></i> Restaurer (JSON)</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title"><i class="fas fa-info-circle"></i> Statistiques Stockage</div></div>
+          <div class="card-body" id="storage-stats">
+            <div class="loader" style="margin:0 auto"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title"><i class="fas fa-trash"></i> Réinitialisation</div></div>
+          <div class="card-body">
+            <p style="font-size:14px;color:var(--gray-600);margin-bottom:16px">Supprimez toutes les données et rechargez les données de démonstration.</p>
+            <button class="btn btn-danger" onclick="resetData()"><i class="fas fa-exclamation-triangle"></i> Réinitialiser</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB Apparence -->
+    <div class="tab-content" id="tab-apparence">
+      <div class="card">
+        <div class="card-header"><div class="card-title"><i class="fas fa-palette"></i> Thème de l'Application</div></div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-bottom:20px">
+            <div onclick="setTheme('#1a3a5c','#2563a8','#38bdf8')" style="border:2px solid var(--primary-light);border-radius:10px;padding:12px;text-align:center;cursor:pointer">
+              <div style="width:40px;height:20px;background:linear-gradient(90deg,#1a3a5c,#2563a8);border-radius:4px;margin:0 auto 6px"></div>
+              <div style="font-size:12px;font-weight:600">Bleu Pro</div>
+            </div>
+            <div onclick="setTheme('#064e3b','#065f46','#34d399')" style="border:2px solid var(--gray-200);border-radius:10px;padding:12px;text-align:center;cursor:pointer">
+              <div style="width:40px;height:20px;background:linear-gradient(90deg,#064e3b,#065f46);border-radius:4px;margin:0 auto 6px"></div>
+              <div style="font-size:12px;font-weight:600">Vert Émeraude</div>
+            </div>
+            <div onclick="setTheme('#4c1d95','#6d28d9','#a78bfa')" style="border:2px solid var(--gray-200);border-radius:10px;padding:12px;text-align:center;cursor:pointer">
+              <div style="width:40px;height:20px;background:linear-gradient(90deg,#4c1d95,#6d28d9);border-radius:4px;margin:0 auto 6px"></div>
+              <div style="font-size:12px;font-weight:600">Violet Royal</div>
+            </div>
+            <div onclick="setTheme('#7c2d12','#b45309','#fcd34d')" style="border:2px solid var(--gray-200);border-radius:10px;padding:12px;text-align:center;cursor:pointer">
+              <div style="width:40px;height:20px;background:linear-gradient(90deg,#7c2d12,#b45309);border-radius:4px;margin:0 auto 6px"></div>
+              <div style="font-size:12px;font-weight:600">Ambre & Or</div>
+            </div>
+          </div>
+          <div class="alert alert-info"><i class="fas fa-info-circle"></i> <div>Le thème est sauvegardé localement et appliqué automatiquement.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB Sécurité -->
+    <div class="tab-content" id="tab-securite">
+      <div class="card">
+        <div class="card-header"><div class="card-title"><i class="fas fa-shield-alt"></i> Sécurité & Session</div></div>
+        <div class="card-body">
+          <div id="session-info" style="background:var(--gray-50);border-radius:10px;padding:16px;margin-bottom:20px"></div>
+          <div class="form-group">
+            <label class="form-label">Durée de session (minutes)</label>
+            <input type="number" class="form-control" id="session-duration" value="480" min="30" max="1440" style="max-width:200px">
+          </div>
+          <div class="divider"></div>
+          <button class="btn btn-warning" onclick="Auth.logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion forcée</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div id="notif-panel" class="notification-panel">
+  <div class="notif-header"><h3>Notifications</h3><button class="btn btn-sm btn-outline" id="mark-all-read">Tout lire</button></div>
+  <div id="notif-list" class="notif-list"></div>
+</div>
+<div class="toast-container"></div>
+<script src="../js/app.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/notifications.js"></script>
+<script>
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name)?.classList.add('active');
+  btn.classList.add('active');
+}
+
+function saveConfig() {
+  const config = {
+    nom: document.getElementById('config-nom').value,
+    slogan: document.getElementById('config-slogan').value,
+    tel: document.getElementById('config-tel').value,
+    email: document.getElementById('config-email').value,
+    adresse: document.getElementById('config-adresse').value,
+    devise: document.getElementById('config-devise').value
+  };
+  LS.set('app_config', config);
+  Toast.success('Sauvegardé', 'Configuration enregistrée');
+}
+
+async function backupData() {
+  const stores = ['biens','clients','contrats','paiements','visites','agents','documents','notifications'];
+  const backup = {};
+  for (const store of stores) {
+    backup[store] = await DB.getAll(store);
+  }
+  backup.exportDate = new Date().toISOString();
+  backup.version = '1.0';
+  Utils.downloadFile(JSON.stringify(backup, null, 2), `malilink_backup_${new Date().toISOString().split('T')[0]}.json`, 'application/json');
+  Toast.success('Sauvegarde', 'Données exportées en JSON');
+}
+
+async function restoreData(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      Modal.confirm('Restaurer', 'Cela remplacera toutes les données actuelles. Continuer ?', async () => {
+        const stores = ['biens','clients','contrats','paiements','visites','agents','notifications'];
+        for (const store of stores) {
+          if (data[store]) {
+            await DB.clear(store);
+            for (const item of data[store]) await DB.add(store, item);
+          }
+        }
+        Toast.success('Restauré', 'Données restaurées avec succès');
+        setTimeout(() => location.reload(), 2000);
+      }, 'warning');
+    } catch(e) {
+      Toast.error('Erreur', 'Fichier JSON invalide');
+    }
+  };
+  reader.readAsText(file);
+}
+
+async function resetData() {
+  Modal.confirm('RÉINITIALISATION', 'Toutes les données seront supprimées et remplacées par les données de démonstration. Cette action est irréversible !', async () => {
+    const stores = ['biens','clients','contrats','paiements','visites','agents','notifications','documents'];
+    for (const store of stores) await DB.clear(store);
+    await SeedData.seedIfEmpty();
+    Toast.success('Réinitialisé', 'Données de démonstration rechargées');
+    setTimeout(() => location.reload(), 2000);
+  }, 'danger');
+}
+
+function setTheme(dark, light, accent) {
+  document.documentElement.style.setProperty('--primary-dark', dark);
+  document.documentElement.style.setProperty('--primary', light);
+  document.documentElement.style.setProperty('--secondary', accent);
+  LS.set('theme', { dark, light, accent });
+  Toast.success('Thème', 'Thème appliqué');
+}
+
+async function loadStorageStats() {
+  const stores = ['biens','clients','contrats','paiements','visites','agents','documents'];
+  const container = document.getElementById('storage-stats');
+  let html = '';
+  for (const store of stores) {
+    const count = await DB.count(store);
+    html += `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--gray-100);font-size:13px"><span>${store.charAt(0).toUpperCase() + store.slice(1)}</span><strong>${count} enregistrement(s)</strong></div>`;
+  }
+  if (container) container.innerHTML = html;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadStorageStats();
+  const user = LS.get('current_user');
+  const sessionInfo = document.getElementById('session-info');
+  if (sessionInfo && user) {
+    sessionInfo.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div><label class="form-label">Utilisateur connecté</label><p style="font-size:13px">${user.prenom} ${user.nom}</p></div>
+        <div><label class="form-label">Rôle</label><p style="font-size:13px">${user.role}</p></div>
+        <div><label class="form-label">Email</label><p style="font-size:13px">${user.email}</p></div>
+        <div><label class="form-label">Connecté depuis</label><p style="font-size:13px">${Utils.formatRelative(user.loginTime)}</p></div>
+      </div>
+    `;
+  }
+
+  // Load saved config
+  const config = LS.get('app_config');
+  if (config) {
+    if (document.getElementById('config-nom')) document.getElementById('config-nom').value = config.nom || 'AUTO-LUBUMBASHI';
+    if (document.getElementById('config-slogan')) document.getElementById('config-slogan').value = config.slogan || '';
+  }
+
+  // Apply saved theme
+  const theme = LS.get('theme');
+  if (theme) {
+    document.documentElement.style.setProperty('--primary-dark', theme.dark);
+    document.documentElement.style.setProperty('--primary', theme.light);
+    document.documentElement.style.setProperty('--secondary', theme.accent);
+  }
+});
+</script>
+</body>
+</html>

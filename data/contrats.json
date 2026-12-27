@@ -1,0 +1,7 @@
+{
+  "types": ["Location", "Vente", "Réservation"],
+  "statuts": ["Actif", "Terminé", "Résilié", "Suspendu", "En attente"],
+  "periodicites": ["Mensuel", "Trimestriel", "Semestriel", "Annuel", "Unique"],
+  "modes_paiement": ["Cash", "Mobile Money", "Banque", "Chèque", "Virement"],
+  "types_paiement": ["Loyer", "Acompte", "Caution", "Vente", "Commission", "Autre"]
+}

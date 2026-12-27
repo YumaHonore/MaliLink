@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALILINK - Agents</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div id="page-loader" class="page-loader"><div class="loader"></div></div>
+<div class="sidebar-overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><div class="logo-img">ML</div><div class="logo-text"><h2>MALILINK</h2><span>AUTO-LUBUMBASHI</span></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section"><div class="nav-section-title">Principal</div><a href="../dashboard.html" class="nav-item"><i class="fas fa-th-large"></i><span>Tableau de Bord</span></a></div>
+    <div class="nav-section"><div class="nav-section-title">Gestion</div>
+      <a href="clients.html" class="nav-item"><i class="fas fa-users"></i><span>Clients</span></a>
+      <a href="contrats.html" class="nav-item"><i class="fas fa-file-contract"></i><span>Contrats</span></a>
+      <a href="paiements.html" class="nav-item"><i class="fas fa-money-bill-wave"></i><span>Paiements</span></a>
+      <a href="visites.html" class="nav-item"><i class="fas fa-calendar-check"></i><span>Visites</span></a>
+      <a href="agents.html" class="nav-item active"><i class="fas fa-user-tie"></i><span>Agents</span></a>
+    </div>
+    <div class="nav-section"><div class="nav-section-title">Autres</div>
+      <a href="biens.html" class="nav-item"><i class="fas fa-building"></i><span>Biens</span></a>
+      <a href="parametres.html" class="nav-item"><i class="fas fa-cog"></i><span>Paramètres</span></a>
+      <a href="#" class="nav-item" data-action="logout"><i class="fas fa-sign-out-alt"></i><span>Déconnexion</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-footer"><div class="user-info"><div class="user-avatar">AM</div><div class="user-details"><strong class="user-name">Admin</strong><small class="user-role">Administrateur</small></div></div></div>
+</aside>
+
+<div class="main-wrapper" id="main-wrapper">
+  <header class="topbar">
+    <button class="topbar-toggle" onclick="Sidebar.toggle()"><i class="fas fa-bars" style="font-size:18px"></i></button>
+    <div class="breadcrumb hide-mobile"><i class="fas fa-user-tie" style="color:var(--primary-light)"></i><i class="fas fa-chevron-right"></i><span class="current">Agents</span></div>
+    <div class="topbar-search"><i class="fas fa-search"></i><input type="text" placeholder="Rechercher..."></div>
+    <div class="topbar-actions"><button class="topbar-btn" id="notif-btn"><i class="fas fa-bell"></i><span class="badge notif-badge" style="display:none">0</span></button></div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div class="page-title">
+        <h1><i class="fas fa-user-tie" style="color:var(--primary-light);margin-right:10px"></i> Agents Commerciaux</h1>
+        <p>Gestion de l'équipe — <strong id="agents-count">0</strong> agent(s)</p>
+      </div>
+      <button class="btn btn-primary" id="btn-add-agent" onclick="AgentsPage.openAdd()"><i class="fas fa-plus"></i> Ajouter un Agent</button>
+    </div>
+
+    <!-- Agents Cards -->
+    <div id="agents-grid" class="grid-3" style="margin-bottom:24px"></div>
+
+    <!-- Agents Table -->
+    <div class="card">
+      <div class="card-header"><div class="card-title"><i class="fas fa-list"></i> Liste des Agents</div></div>
+      <div class="table-container table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr><th>Agent</th><th>Contact</th><th>Poste</th><th>Commission</th><th>Ventes</th><th>Locations</th><th>Statut</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="agents-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL AGENT -->
+<div id="modal-agent" class="modal-overlay">
+  <div class="modal animate-scale">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-user-plus"></i> <span id="modal-agent-title">Nouvel Agent</span></div>
+      <button class="modal-close" onclick="Modal.close('modal-agent')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="form-agent">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Nom <span class="required">*</span></label><input type="text" id="agent-nom" class="form-control"></div>
+          <div class="form-group"><label class="form-label">Prénom <span class="required">*</span></label><input type="text" id="agent-prenom" class="form-control"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Téléphone</label><input type="tel" id="agent-telephone" class="form-control"></div>
+          <div class="form-group"><label class="form-label">Email</label><input type="email" id="agent-email" class="form-control"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Poste</label>
+            <select id="agent-poste" class="form-control"><option>Agent Senior</option><option>Agent Commercial</option><option>Agent Junior</option><option>Agent de terrain</option></select>
+          </div>
+          <div class="form-group"><label class="form-label">Commission (%)</label><input type="number" id="agent-commission" class="form-control" min="0" max="20" step="0.5" value="2.5"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Date d'embauche</label><input type="date" id="agent-dateEmbauche" class="form-control"></div>
+          <div class="form-group"><label class="form-label">Statut</label>
+            <select id="agent-statut" class="form-control"><option>Actif</option><option>Inactif</option><option>En congé</option></select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="Modal.close('modal-agent')"><i class="fas fa-times"></i> Annuler</button>
+      <button class="btn btn-primary" onclick="AgentsPage.save()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div id="notif-panel" class="notification-panel">
+  <div class="notif-header"><h3>Notifications</h3><button class="btn btn-sm btn-outline" id="mark-all-read">Tout lire</button></div>
+  <div id="notif-list" class="notif-list"></div>
+</div>
+<div class="toast-container"></div>
+<script src="../js/app.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/notifications.js"></script>
+<script>
+const AgentsPage = {
+  editingId: null,
+  async init() {
+    await this.load();
+    document.getElementById('btn-add-agent')?.addEventListener('click', () => this.openAdd());
+  },
+  async load() {
+    const agents = await DB.getAll('agents');
+    const contrats = await DB.getAll('contrats');
+    document.getElementById('agents-count').textContent = agents.length;
+    this.renderCards(agents, contrats);
+    this.renderTable(agents);
+  },
+  renderCards(agents, contrats) {
+    const container = document.getElementById('agents-grid');
+    if (!container) return;
+    container.innerHTML = agents.map(a => {
+      const agentContrats = contrats.filter(c => c.agentId === a.id && c.statut === 'Actif');
+      return `
+        <div class="card" style="cursor:pointer;transition:all 0.3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+          <div class="card-body" style="text-align:center;padding:24px">
+            <div class="avatar avatar-xl" style="margin:0 auto 12px;background:linear-gradient(135deg,var(--primary-light),#8b5cf6)">${Utils.getInitials(a.prenom + ' ' + a.nom)}</div>
+            <h3 style="font-size:16px;font-weight:700">${Utils.sanitize(a.prenom)} ${Utils.sanitize(a.nom)}</h3>
+            <div style="font-size:13px;color:var(--gray-500);margin-bottom:10px">${Utils.sanitize(a.poste)}</div>
+            <span class="badge badge-${a.statut === 'Actif' ? 'success' : 'secondary'}">${a.statut}</span>
+            <div class="divider"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+              <div><div style="font-size:18px;font-weight:800;color:var(--primary-light)">${a.ventes || 0}</div><div style="font-size:10px;color:var(--gray-500)">Ventes</div></div>
+              <div><div style="font-size:18px;font-weight:800;color:var(--success)">${a.locations || 0}</div><div style="font-size:10px;color:var(--gray-500)">Locations</div></div>
+              <div><div style="font-size:18px;font-weight:800;color:var(--warning)">${agentContrats.length}</div><div style="font-size:10px;color:var(--gray-500)">Contrats</div></div>
+            </div>
+            <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--gray-100)">
+              <span style="font-size:12px;color:var(--gray-500)">Commission : <strong style="color:var(--primary-light)">${a.commission}%</strong></span>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+              <button class="btn btn-sm btn-warning" onclick="AgentsPage.openEdit(${a.id})"><i class="fas fa-edit"></i></button>
+              <button class="btn btn-sm btn-danger" onclick="AgentsPage.delete(${a.id})"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  },
+  renderTable(agents) {
+    const tbody = document.getElementById('agents-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = agents.map(a => `
+      <tr>
+        <td><div style="display:flex;align-items:center;gap:10px"><div class="avatar">${Utils.getInitials(a.prenom + ' ' + a.nom)}</div><div><div style="font-weight:600">${Utils.sanitize(a.prenom)} ${Utils.sanitize(a.nom)}</div><div style="font-size:12px;color:var(--gray-400)">${Utils.formatDate(a.dateEmbauche)}</div></div></div></td>
+        <td><div>${Utils.sanitize(a.telephone || '—')}</div><div style="font-size:12px;color:var(--gray-400)">${Utils.sanitize(a.email || '—')}</div></td>
+        <td>${Utils.sanitize(a.poste)}</td>
+        <td style="font-weight:700;color:var(--warning)">${a.commission}%</td>
+        <td style="text-align:center"><strong>${a.ventes || 0}</strong></td>
+        <td style="text-align:center"><strong>${a.locations || 0}</strong></td>
+        <td><span class="badge badge-${a.statut === 'Actif' ? 'success' : 'secondary'}">${a.statut}</span></td>
+        <td><div style="display:flex;gap:4px">
+          <button class="btn btn-sm btn-warning btn-icon" onclick="AgentsPage.openEdit(${a.id})"><i class="fas fa-edit"></i></button>
+          <button class="btn btn-sm btn-danger btn-icon" onclick="AgentsPage.delete(${a.id})"><i class="fas fa-trash"></i></button>
+        </div></td>
+      </tr>
+    `).join('');
+  },
+  openAdd() {
+    this.editingId = null;
+    document.getElementById('form-agent')?.reset();
+    document.getElementById('modal-agent-title').textContent = 'Nouvel Agent';
+    document.getElementById('agent-dateEmbauche').value = new Date().toISOString().split('T')[0];
+    Modal.open('modal-agent');
+  },
+  async openEdit(id) {
+    const a = await DB.get('agents', id);
+    if (!a) return;
+    this.editingId = id;
+    document.getElementById('modal-agent-title').textContent = 'Modifier l\'Agent';
+    ['nom','prenom','telephone','email','poste','commission','dateEmbauche','statut'].forEach(f => {
+      const el = document.getElementById(`agent-${f}`); if (el) el.value = a[f] || '';
+    });
+    Modal.open('modal-agent');
+  },
+  async save() {
+    const fields = ['nom','prenom','telephone','email','poste','commission','dateEmbauche','statut'];
+    const data = {};
+    fields.forEach(f => { const el = document.getElementById(`agent-${f}`); if (el) data[f] = el.value; });
+    if (!data.nom || !data.prenom) { Toast.warning('Validation', 'Nom et prénom obligatoires'); return; }
+    data.commission = parseFloat(data.commission) || 2.5;
+    try {
+      if (this.editingId) { await DB.update('agents', {...data, id: this.editingId}); Toast.success('Modifié', 'Agent mis à jour'); }
+      else { await DB.add('agents', data); Toast.success('Ajouté', 'Agent enregistré'); }
+      Modal.close('modal-agent');
+      await this.load();
+    } catch(e) { Toast.error('Erreur', 'Impossible de sauvegarder'); }
+  },
+  async delete(id) {
+    Modal.confirm('Supprimer', 'Supprimer cet agent ?', async () => {
+      await DB.delete('agents', id);
+      await this.load();
+      Toast.success('Supprimé', 'Agent supprimé');
+    });
+  }
+};
+document.addEventListener('DOMContentLoaded', () => AgentsPage.init());
+</script>
+</body>
+</html>

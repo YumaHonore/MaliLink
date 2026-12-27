@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALILINK - Rapports</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div id="page-loader" class="page-loader"><div class="loader"></div></div>
+<div class="sidebar-overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><div class="logo-img">ML</div><div class="logo-text"><h2>MALILINK</h2><span>AUTO-LUBUMBASHI</span></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section"><div class="nav-section-title">Principal</div><a href="../dashboard.html" class="nav-item"><i class="fas fa-th-large"></i><span>Tableau de Bord</span></a></div>
+    <div class="nav-section"><div class="nav-section-title">Gestion</div>
+      <a href="clients.html" class="nav-item"><i class="fas fa-users"></i><span>Clients</span></a>
+      <a href="contrats.html" class="nav-item"><i class="fas fa-file-contract"></i><span>Contrats</span></a>
+      <a href="paiements.html" class="nav-item"><i class="fas fa-money-bill-wave"></i><span>Paiements</span></a>
+      <a href="biens.html" class="nav-item"><i class="fas fa-building"></i><span>Biens</span></a>
+    </div>
+    <div class="nav-section"><div class="nav-section-title">Documents</div>
+      <a href="documents.html" class="nav-item"><i class="fas fa-folder-open"></i><span>Documents</span></a>
+      <a href="rapports.html" class="nav-item active"><i class="fas fa-file-alt"></i><span>Rapports</span></a>
+    </div>
+    <div class="nav-section"><div class="nav-section-title">Système</div>
+      <a href="parametres.html" class="nav-item"><i class="fas fa-cog"></i><span>Paramètres</span></a>
+      <a href="#" class="nav-item" data-action="logout"><i class="fas fa-sign-out-alt"></i><span>Déconnexion</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-footer"><div class="user-info"><div class="user-avatar">AM</div><div class="user-details"><strong class="user-name">Admin</strong><small class="user-role">Administrateur</small></div></div></div>
+</aside>
+
+<div class="main-wrapper" id="main-wrapper">
+  <header class="topbar">
+    <button class="topbar-toggle" onclick="Sidebar.toggle()"><i class="fas fa-bars" style="font-size:18px"></i></button>
+    <div class="breadcrumb hide-mobile"><i class="fas fa-file-alt" style="color:var(--primary-light)"></i><i class="fas fa-chevron-right"></i><span class="current">Rapports</span></div>
+    <div class="topbar-search"><i class="fas fa-search"></i><input type="text" placeholder="Rechercher..."></div>
+    <div class="topbar-actions"><button class="topbar-btn" id="notif-btn"><i class="fas fa-bell"></i><span class="badge notif-badge" style="display:none">0</span></button></div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div class="page-title">
+        <h1><i class="fas fa-file-alt" style="color:var(--primary-light);margin-right:10px"></i> Centre de Rapports</h1>
+        <p>Génération et exportation des rapports</p>
+      </div>
+    </div>
+
+    <!-- Rapports Rapides -->
+    <div class="grid-4" style="margin-bottom:24px">
+      <div class="card hover-lift" style="cursor:pointer" onclick="genRapportComplet('pdf')">
+        <div class="card-body" style="text-align:center;padding:24px">
+          <div style="width:56px;height:56px;background:linear-gradient(135deg,#ef4444,#dc2626);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+            <i class="fas fa-file-pdf" style="font-size:24px;color:white"></i>
+          </div>
+          <h3 style="font-size:14px;font-weight:700">Rapport Complet</h3>
+          <p style="font-size:12px;color:var(--gray-400)">PDF - Tous les données</p>
+        </div>
+      </div>
+      <div class="card hover-lift" style="cursor:pointer" onclick="genExportExcel()">
+        <div class="card-body" style="text-align:center;padding:24px">
+          <div style="width:56px;height:56px;background:linear-gradient(135deg,#22c55e,#16a34a);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+            <i class="fas fa-file-excel" style="font-size:24px;color:white"></i>
+          </div>
+          <h3 style="font-size:14px;font-weight:700">Export Excel</h3>
+          <p style="font-size:12px;color:var(--gray-400)">XLSX - Données tabulaires</p>
+        </div>
+      </div>
+      <div class="card hover-lift" style="cursor:pointer" onclick="genRapportMensuel()">
+        <div class="card-body" style="text-align:center;padding:24px">
+          <div style="width:56px;height:56px;background:linear-gradient(135deg,#2563a8,#1a3a5c);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+            <i class="fas fa-calendar-alt" style="font-size:24px;color:white"></i>
+          </div>
+          <h3 style="font-size:14px;font-weight:700">Rapport Mensuel</h3>
+          <p style="font-size:12px;color:var(--gray-400)">PDF - Mois en cours</p>
+        </div>
+      </div>
+      <div class="card hover-lift" style="cursor:pointer" onclick="genExportCSV()">
+        <div class="card-body" style="text-align:center;padding:24px">
+          <div style="width:56px;height:56px;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+            <i class="fas fa-file-csv" style="font-size:24px;color:white"></i>
+          </div>
+          <h3 style="font-size:14px;font-weight:700">Export CSV</h3>
+          <p style="font-size:12px;color:var(--gray-400)">CSV - Tous les biens</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rapports par section -->
+    <div class="grid-2" style="gap:20px">
+      <div class="card">
+        <div class="card-header"><div class="card-title"><i class="fas fa-building"></i> Rapports Immobilier</div></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--gray-50);border-radius:8px">
+              <div><i class="fas fa-list" style="color:var(--primary-light);margin-right:8px"></i> Liste des biens disponibles</div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-success" onclick="Export.exportBiens('excel')"><i class="fas fa-file-excel"></i></button>
+                <button class="btn btn-sm btn-danger" onclick="Export.exportBiens('pdf')"><i class="fas fa-file-pdf"></i></button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--gray-50);border-radius:8px">
+              <div><i class="fas fa-home" style="color:var(--success);margin-right:8px"></i> Locations actives</div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-success" onclick="genLocationsReport('excel')"><i class="fas fa-file-excel"></i></button>
+                <button class="btn btn-sm btn-danger" onclick="genLocationsReport('pdf')"><i class="fas fa-file-pdf"></i></button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--gray-50);border-radius:8px">
+              <div><i class="fas fa-car" style="color:var(--danger);margin-right:8px"></i> Parc automobile</div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-success" onclick="genVehiculesReport('excel')"><i class="fas fa-file-excel"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title"><i class="fas fa-dollar-sign"></i> Rapports Financiers</div></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--gray-50);border-radius:8px">
+              <div><i class="fas fa-receipt" style="color:var(--success);margin-right:8px"></i> Historique paiements</div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-success" onclick="Export.exportPaiements('excel')"><i class="fas fa-file-excel"></i></button>
+                <button class="btn btn-sm btn-outline" onclick="Export.exportPaiements('csv')"><i class="fas fa-file-csv"></i></button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--gray-50);border-radius:8px">
+              <div><i class="fas fa-file-contract" style="color:var(--primary-light);margin-right:8px"></i> Contrats signés</div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-success" onclick="Export.exportContrats('excel')"><i class="fas fa-file-excel"></i></button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--gray-50);border-radius:8px">
+              <div><i class="fas fa-users" style="color:var(--warning);margin-right:8px"></i> Liste des clients</div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-success" onclick="Export.exportClients('excel')"><i class="fas fa-file-excel"></i></button>
+                <button class="btn btn-sm btn-danger" onclick="Export.exportClients('pdf')"><i class="fas fa-file-pdf"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rapport Mensuel personnalisé -->
+    <div class="card mt-24">
+      <div class="card-header"><div class="card-title"><i class="fas fa-calendar-alt"></i> Rapport Mensuel Personnalisé</div></div>
+      <div class="card-body">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Mois</label>
+            <select class="form-control" id="rapport-mois" style="min-width:140px">
+              <option value="0">Janvier</option><option value="1">Février</option><option value="2">Mars</option>
+              <option value="3">Avril</option><option value="4">Mai</option><option value="5">Juin</option>
+              <option value="6">Juillet</option><option value="7">Août</option><option value="8">Septembre</option>
+              <option value="9">Octobre</option><option value="10">Novembre</option><option value="11">Décembre</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Année</label>
+            <input type="number" class="form-control" id="rapport-annee" value="2024" min="2020" max="2030" style="width:100px">
+          </div>
+          <div style="display:flex;gap:10px;align-self:flex-end">
+            <button class="btn btn-danger" onclick="genRapportMensuelCustom()"><i class="fas fa-file-pdf"></i> Générer PDF</button>
+            <button class="btn btn-success" onclick="genRapportMensuelExcel()"><i class="fas fa-file-excel"></i> Excel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats résumé -->
+    <div class="card mt-24">
+      <div class="card-header"><div class="card-title"><i class="fas fa-chart-pie"></i> Résumé Global</div></div>
+      <div class="card-body">
+        <div class="grid-4" id="stats-resume" style="gap:16px"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="notif-panel" class="notification-panel">
+  <div class="notif-header"><h3>Notifications</h3><button class="btn btn-sm btn-outline" id="mark-all-read">Tout lire</button></div>
+  <div id="notif-list" class="notif-list"></div>
+</div>
+<div class="toast-container"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="../js/export.js"></script>
+<script>
+// Set current month/year
+document.addEventListener('DOMContentLoaded', async () => {
+  const now = new Date();
+  document.getElementById('rapport-mois').value = now.getMonth();
+  document.getElementById('rapport-annee').value = now.getFullYear();
+
+  // Load summary stats
+  const biens = await DB.getAll('biens');
+  const clients = await DB.getAll('clients');
+  const contrats = await DB.getAll('contrats');
+  const paiements = await DB.getAll('paiements');
+  const totalRecettes = paiements.filter(p => p.statut === 'Payé').reduce((s, p) => s + (p.montant || 0), 0);
+
+  const container = document.getElementById('stats-resume');
+  if (container) {
+    const items = [
+      { icon: 'fa-building', val: biens.length, label: 'Total Biens', color: '#2563a8' },
+      { icon: 'fa-users', val: clients.length, label: 'Total Clients', color: '#22c55e' },
+      { icon: 'fa-file-contract', val: contrats.filter(c => c.statut === 'Actif').length, label: 'Contrats Actifs', color: '#f59e0b' },
+      { icon: 'fa-dollar-sign', val: Utils.formatCurrency(totalRecettes), label: 'Total Recettes', color: '#8b5cf6', isText: true }
+    ];
+    container.innerHTML = items.map(item => `
+      <div style="background:var(--gray-50);border-radius:10px;padding:18px;text-align:center">
+        <div style="width:48px;height:48px;border-radius:12px;background:${item.color};display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:white;font-size:20px">
+          <i class="fas ${item.icon}"></i>
+        </div>
+        <div style="font-size:${item.isText?'16':'24'}px;font-weight:800;color:var(--gray-900)">${item.isText ? item.val : item.val.toLocaleString('fr-FR')}</div>
+        <div style="font-size:12px;color:var(--gray-500);margin-top:4px">${item.label}</div>
+      </div>
+    `).join('');
+  }
+});
+
+function genRapportComplet(format) { Export.generateRapportComplet(format); }
+function genExportExcel() {
+  Promise.all([
+    Export.exportBiens('excel'),
+  ]).catch(() => Toast.error('Erreur', 'Export impossible'));
+}
+function genExportCSV() { Export.exportBiens('csv'); }
+function genRapportMensuel() {
+  const now = new Date();
+  Export.generateRapportMensuel(now.getMonth(), now.getFullYear());
+}
+function genRapportMensuelCustom() {
+  const mois = parseInt(document.getElementById('rapport-mois').value);
+  const annee = parseInt(document.getElementById('rapport-annee').value);
+  Export.generateRapportMensuel(mois, annee);
+}
+async function genRapportMensuelExcel() {
+  const mois = parseInt(document.getElementById('rapport-mois').value);
+  const annee = parseInt(document.getElementById('rapport-annee').value);
+  const paiements = await DB.getAll('paiements');
+  const filtered = paiements.filter(p => { const d = new Date(p.date); return d.getMonth() === mois && d.getFullYear() === annee; });
+  const headers = ['Référence','Type','Mode','Montant','Date','Statut'];
+  const rows = filtered.map(p => [p.reference, p.type, p.mode, p.montant, p.date, p.statut]);
+  Export.toExcel('paiements', `rapport_${mois+1}_${annee}`, headers, (p) => [p.reference, p.type, p.mode, p.montant, p.date, p.statut]);
+  Toast.success('Export', 'Rapport Excel en cours...');
+}
+async function genLocationsReport(format) {
+  const biens = await DB.getAll('biens');
+  const locations = biens.filter(b => b.type === 'Location');
+  const headers = ['Référence','Titre','Localisation','Prix/Mois','Statut'];
+  const rows = locations.map(b => [b.reference, b.titre, b.localisation, b.prix, b.statut]);
+  const csv = [headers,...rows].map(r => r.map(c => `"${c||''}"`).join(',')).join('\n');
+  if (format === 'excel') { Export.exportBiens('excel'); }
+  else { Utils.downloadFile('\uFEFF'+csv, 'locations.csv', 'text/csv'); Toast.success('Export', 'CSV Locations téléchargé'); }
+}
+async function genVehiculesReport() {
+  Export.toExcel('biens', 'vehicules', ['Référence','Titre','Marque','Modèle','Année','Prix','Statut'],
+    b => [b.reference, b.titre, b.marque, b.modele, b.annee, b.prix, b.statut]);
+}
+</script>
+</body>
+</html>
